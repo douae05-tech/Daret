@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daret</title>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><script>if(location.search.startsWith("?p"))location.replace("rejoindre.html")</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daret</title>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--v:#083d34;--t:#b5522f;--o:#e8b84b;--c:#fffaf0;--e:#10241f}
@@ -50,7 +50,7 @@ import {getAuth,onAuthStateChanged,signInAnonymously,signInWithEmailAndPassword,
 import {getDatabase,ref,set,remove,onValue,get} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 const app=initializeApp({apiKey:"AIzaSyAo2WrSRjp5KiPs_ilGail1JESmKl6rcZE",authDomain:"daret-f9f39.firebaseapp.com",databaseURL:"https://daret-f9f39-default-rtdb.firebaseio.com",projectId:"daret-f9f39",appId:"1:579583935506:web:2c7f494acfefea3b6a84cb"});
 const $=id=>document.getElementById(id),db=getDatabase(app),auth=getAuth(app),r=p=>ref(db,'daret/'+p);
-const hote=new URLSearchParams(location.search).has('hote');
+const hote=true;
 const Q=[['Le gagnant a encaissé et son téléphone est éteint.','L’exclure','Payer à sa place','Appeler sa mère'],['Un membre dit : « la semaine prochaine, promis ».','Attendre','Pénalité : il offre le thé','Changer l’ordre'],['Une membre se marie et veut passer avant tout le monde.','Accepter','Voter','Refuser avec un cadeau']];
 let uid,d={},ouvert=false,angle=0,tourne=false;
 const slots=()=>Object.entries(d.slots||{}),etat=()=>d.etat||{},lim=()=>d.limite||15;
@@ -88,12 +88,15 @@ async function rejoindre(nom,qui){
  msg('La daret est complète ou a déjà commencé.');
 }
 async function entrer(mode){
- const nom=$('nom').value.trim(),mail=nom.toLowerCase()+'@daret.test',mdp=$('mdp').value;
+ const nom=$('nom').value.trim(),mdp=$('mdp').value;
  if(!nom)return msg('Écrivez un nom.');
- if(mode&&!/^[a-zA-Z0-9_]+$/.test(nom))return msg('Pour un compte : lettres sans accent, chiffres ou _.');
  try{
-  const c=mode===1?await signInWithEmailAndPassword(auth,mail,mdp):mode===2?await createUserWithEmailAndPassword(auth,mail,mdp):auth.currentUser?{user:auth.currentUser}:await signInAnonymously(auth);
-  uid=c.user.uid;await rejoindre(nom,uid);dessiner();
+  if(mode){
+   if(!/^[a-zA-Z0-9_]+$/.test(nom))return msg('Nom : lettres sans accent, chiffres ou _.');
+   await (mode===1?signInWithEmailAndPassword:createUserWithEmailAndPassword)(auth,nom.toLowerCase()+'@daret.test',mdp);
+  }else{
+   uid=(auth.currentUser||(await signInAnonymously(auth)).user).uid;await rejoindre(nom,uid);dessiner();
+  }
  }catch(e){msg('Échec : vérifiez le nom et le mot de passe.')}
 }
 $('login').onclick=()=>entrer(1);$('signup').onclick=()=>entrer(2);$('rapide').onclick=()=>entrer(0);
@@ -111,11 +114,12 @@ document.querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{await remov
 $('reset').onclick=()=>['slots','etat','votes','paiements'].forEach(p=>remove(r(p)));
 let suivi=false;
 onAuthStateChanged(auth,async u=>{
- if(!u){if(hote)signInAnonymously(auth);return}
+ if(!u||(hote&&u.isAnonymous))return;
  uid=u.uid;
- if(hote){await set(r('hote'),uid).catch(()=>{});if((await get(r('hote'))).val()!==uid)return msg('Cet appareil n’est pas le présentateur.');$('ouvrir').hidden=false}
+ if(hote){await set(r('hote'),uid).catch(()=>{});if((await get(r('hote'))).val()!==uid)return msg('Un autre compte est déjà le présentateur.');$('ouvrir').hidden=false;$('form').hidden=true}
  if(!suivi){suivi=true;for(const k of ['slots','etat','votes','paiements','limite'])onValue(r(k),s=>{d[k]=s.val();dessiner()})}
 });
 document.querySelectorAll('.h').forEach(e=>e.hidden=!hote);
-if(hote){$('form').hidden=true;new QRCode($('qr'),{text:location.origin+location.pathname,width:240,height:240})}else $('zoneqr').hidden=true;
+if(!hote){$('mdp').hidden=$('login').hidden=$('signup').hidden=true;$('nom').placeholder='Votre pseudo';$('rapide').textContent='Rejoindre la daret'}else $('rapide').hidden=true;
+if(hote){new QRCode($('qr'),{text:new URL('rejoindre.html',location.href).href,width:240,height:240})}else $('zoneqr').hidden=true;
 </script></body></html>
