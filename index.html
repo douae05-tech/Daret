@@ -1,177 +1,121 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Daret en direct</title>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daret</title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--nuit:#0f2a4a;--vert:#0e6b55;--or:#e9b949;--blanc:#f7fbff;--brique:#b23a48}
-*{box-sizing:border-box;margin:0}
-body{font-family:Figtree,sans-serif;background:var(--nuit);color:var(--blanc);min-height:100vh;display:grid;grid-template-columns:300px 1fr;font-size:18px}
-h1,h2,.pot b{font-family:'El Messiri',serif}
-aside{background:var(--vert);padding:28px;display:flex;flex-direction:column;gap:14px}
-h1{font-size:2.3rem;color:var(--or);line-height:1.1}
-input,button{font:inherit;padding:11px 14px;border-radius:8px;border:2px solid transparent}
-button{background:var(--or);color:var(--nuit);font-weight:600;cursor:pointer}
-button:disabled{opacity:.4;cursor:default}
-:focus-visible{outline:3px solid #fff}
-main{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;gap:18px}
-#cercle{position:relative;width:min(68vh,90%);aspect-ratio:1}
-.pot{position:absolute;inset:27%;background:var(--or);color:var(--nuit);display:grid;place-content:center;clip-path:polygon(50% 0,65% 15%,85% 15%,85% 35%,100% 50%,85% 65%,85% 85%,65% 85%,50% 100%,35% 85%,15% 85%,15% 65%,0 50%,15% 35%,15% 15%,35% 15%)}
-.pot b{font-size:clamp(1.6rem,6vh,3.5rem)}
-.membre{position:absolute;transform:translate(-50%,-50%);background:var(--blanc);color:var(--nuit);padding:7px 13px;border-radius:20px;font-weight:600;white-space:nowrap}
-.membre.actif{background:var(--brique);color:#fff;scale:1.25}
-.membre.servi{background:var(--vert);color:#fff}
-#message{font-size:1.6rem;min-height:4em;max-width:30ch}
-#votes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-[hidden]{display:none!important}
-#accueil{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:60px;align-items:center;justify-content:center;padding:30px;text-align:center}
-#accueil>div{display:flex;flex-direction:column;gap:16px;align-items:center}
-#qr{width:280px;min-height:280px;background:#fff;color:var(--nuit);padding:20px;display:grid;place-content:center;border:8px solid var(--or)}
-nav{display:flex;flex-direction:column;gap:10px}
-nav button.on{background:#fff}
-.page{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
-#cercle{width:min(60vh,90%)}
-@media(max-width:700px){body{grid-template-columns:1fr}nav{flex-direction:row;flex-wrap:wrap}}
-</style>
-</head>
-<body>
+:root{--v:#083d34;--t:#b5522f;--o:#e8b84b;--c:#fffaf0;--e:#10241f}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:17px Figtree,sans-serif;color:var(--e);background:var(--v) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23e8b84b' stroke-opacity='.22'%3E%3Cpath d='M25 25h40v40H25zM45 17l28 28-28 28-28-28zM0 45h17M73 45h17M45 0v17M45 73v17'/%3E%3C/svg%3E");min-height:100vh}
+h1,h2,.gros{font-family:'El Messiri',serif}h1{font-size:3rem;color:var(--t)}h2{color:var(--v);font-size:2rem}
+input,button{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid #c9b98f}
+button{background:var(--t);color:#fff;border:0;font-weight:600;cursor:pointer}button:disabled{opacity:.4}
+.sec{background:var(--v)}:focus-visible{outline:3px solid var(--o)}
+#accueil{min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:center;padding:20px;text-align:center}
+.arche,.qrbox{background:var(--c);width:min(360px,100%);padding:70px 30px 30px;border-radius:180px 180px 16px 16px;border:6px double var(--o);display:flex;flex-direction:column;align-items:center;gap:12px}
+.arche input,.arche button{width:100%}
+#app{display:grid;grid-template-columns:230px 1fr;gap:20px;padding:20px;min-height:100vh}
+nav{display:flex;flex-direction:column;gap:6px}nav button{background:none;color:var(--c);text-align:left}nav button.on{background:var(--o);color:var(--e)}
+main{background:var(--c);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.page{width:100%;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.stats{display:flex;flex-wrap:wrap;gap:14px;width:100%}.stats div{flex:1;min-width:170px;background:var(--v);color:var(--c);padding:20px;border-radius:14px}.gros{display:block;font-size:2.4rem;color:var(--o)}
+ul,ol{list-style-position:inside;width:100%}li{padding:9px 0;border-bottom:1px solid #e6dcc0}li button{float:right;padding:3px 10px}
+#roue{width:min(380px,100%);aspect-ratio:1;border-radius:50%;border:10px solid var(--o);position:relative;transition:transform 4s cubic-bezier(.15,.7,.1,1);align-self:center}
+#roue span{position:absolute;left:50%;top:50%;transform-origin:0 0;color:#fff;font-weight:600;padding-left:65px;white-space:nowrap}
+.aiguille{align-self:center;font-size:2rem;color:var(--t);margin-bottom:-22px;z-index:1}
+.barre{width:100%}.barre i{display:block;height:14px;background:var(--t);border-radius:7px;transition:width .4s}
+@media(max-width:700px){#app{grid-template-columns:1fr;padding:8px}nav{flex-direction:row;flex-wrap:wrap}main{padding:18px}}
+@media(prefers-reduced-motion:reduce){#roue{transition:none}}
+</style></head><body>
 <section id="accueil">
-  <div>
-    <h1>Daret en direct</h1>
-    <p>Entrez votre pseudo pour rejoindre la daret.</p>
-    <input id="pseudo" maxlength="12" placeholder="Pseudo" aria-label="Pseudo">
-    <button id="ajouter">Rejoindre la daret</button>
-    <div id="moi" aria-live="polite"></div>
-    <div id="choix"></div>
-  </div>
-  <div id="zoneqr"><div id="qr">Le QR code apparaîtra une fois la page en ligne</div><p>Scannez pour ouvrir la page</p></div>
+<div class="arche"><h1>Daret</h1><p id="info">L’épargne marocaine, en direct.</p>
+<div id="form" style="display:contents">
+<input id="nom" maxlength="12" placeholder="Nom d’utilisateur" aria-label="Nom d’utilisateur">
+<input id="mdp" type="password" placeholder="Mot de passe (6 caractères)" aria-label="Mot de passe">
+<button id="login">Se connecter</button><button id="signup" class="sec">Créer un compte</button><button id="rapide" class="sec">Entrer avec un pseudo</button></div>
+<button id="ouvrir" hidden>Ouvrir la daret</button></div>
+<div class="qrbox" id="zoneqr"><h2 id="qrtitre">Scannez pour rejoindre</h2><div id="qr"></div><p id="compte"></p></div>
 </section>
-<aside>
-  <h1>Daret</h1>
-  <nav>
-    <button data-page="cotisation">Cotisation</button>
-    <button data-page="tours">Les tours</button>
-    <button data-page="regles">Les règles</button>
-    <button data-page="accueil">Accueil</button>
-  </nav>
-</aside>
-<main>
-  <div id="cotisation" class="page">
-    <div id="cercle"><div class="pot"><span>Cagnotte</span><b id="total">0 DH</b></div></div>
-    <button id="demo">Ajouter 8 joueurs test</button>
-  </div>
-  <div id="tours" class="page">
-    <h2>Les tours</h2>
-    <ol id="liste"></ol>
-    <button id="tour">Lancer le tirage</button>
-    <button id="twist">Déclencher l’imprévu</button>
-    <div id="votes"></div>
-    <button id="reset">Recommencer</button>
-  </div>
-  <div id="regles" class="page">
-    <h2>Les règles</h2>
-    <p>Chaque membre cotise le même montant à chaque tour.</p>
-    <p>À chaque tour, un seul membre reçoit toute la cagnotte.</p>
-    <p>Chacun la reçoit une seule fois.</p>
-    <p>On continue de cotiser après avoir reçu son tour.</p>
-    <p>Il n’y a pas d’intérêts : tout repose sur la confiance.</p>
-  </div>
-  <p id="message" aria-live="polite">Qui rejoint la daret ? Il faut au moins 2 personnes, 15 au maximum.</p>
-</main>
+<div id="app" hidden><nav></nav><main><p id="msg" aria-live="polite"></p>
+<div class="page" id="p0"><h2>Tableau de bord</h2><div class="stats"><div>Cagnotte<b class="gros" id="pot"></b></div><div>Tour<b class="gros" id="num"></b></div><div>Dernier bénéficiaire<b class="gros" id="gagnant"></b></div></div><button id="payer">Cotiser 100 DH</button></div>
+<div class="page" id="p1"><h2>Participants</h2><p id="compte2"></p><ol id="gens"></ol><div class="h"><button id="l10">10 places</button> <button id="l15">15 places</button> <button id="test" class="sec">Ajouter 5 joueurs test</button></div></div>
+<div class="page" id="p2"><h2>Cotisations</h2><ul id="paie"></ul><button class="h" id="tous">Tout le monde a payé</button></div>
+<div class="page" id="p3"><h2>Les tours</h2><div class="aiguille">▼</div><div id="roue"></div><button class="h" id="tirer">Lancer le tirage</button></div>
+<div class="page" id="p4"><h2>Imprévus et votes</h2><div class="h"><button data-i="0">Téléphone éteint</button> <button data-i="1">Retard de paiement</button> <button data-i="2">Mariage surprise</button></div><p id="question"></p><div id="votes" class="page"></div></div>
+<div class="page" id="p5"><h2>Historique</h2><ol id="histo"></ol><button class="h" id="reset">Recommencer la daret</button></div>
+<div class="page" id="p6"><h2>Les règles</h2><ul><li>Chacun cotise le même montant à chaque tour.</li><li>Un seul membre reçoit la cagnotte par tour.</li><li>Chacun la reçoit une seule fois, puis continue de cotiser.</li><li>Pas d’intérêts : la daret repose sur la confiance.</li></ul></div>
+<div class="page" id="p7"><h2>La daret et l’IA</h2><ul><li>Rappeler les cotisations au bon moment.</li><li>Proposer un ordre des tours selon les urgences déclarées.</li><li>Détecter les risques de retard, avec l’accord des membres.</li><li>Question ouverte : un algorithme peut-il remplacer la confiance ?</li></ul></div>
+</main></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getAuth,onAuthStateChanged,signInAnonymously,signInWithEmailAndPassword,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {getDatabase,ref,set,remove,onValue,get} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 const app=initializeApp({apiKey:"AIzaSyAo2WrSRjp5KiPs_ilGail1JESmKl6rcZE",authDomain:"daret-f9f39.firebaseapp.com",databaseURL:"https://daret-f9f39-default-rtdb.firebaseio.com",projectId:"daret-f9f39",appId:"1:579583935506:web:2c7f494acfefea3b6a84cb"});
-const $=id=>document.getElementById(id),db=getDatabase(app),r=p=>ref(db,'daret/'+p);
+const $=id=>document.getElementById(id),db=getDatabase(app),auth=getAuth(app),r=p=>ref(db,'daret/'+p);
 const hote=new URLSearchParams(location.search).has('hote');
-const CHOIX=['L’exclure','Payer à sa place','Appeler sa mère'];
-let uid,slots={},etat={},votes={},page='accueil',occupe=false;
-const membres=()=>Object.values(slots).map(x=>x.nom);
-const dire=t=>$('message').textContent=t;
-function voir(p){
-  page=p;
-  $('accueil').hidden=p!=='accueil';
-  document.querySelector('aside').hidden=document.querySelector('main').hidden=p==='accueil';
-  document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!==p);
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===p));
-}
-function dessiner(actif){
-  const m=membres(),servis=etat.servis||[];
-  document.querySelectorAll('.membre').forEach(e=>e.remove());
-  m.forEach((n,i)=>{
-    const a=i/m.length*2*Math.PI-Math.PI/2,e=document.createElement('div');
-    e.className='membre'+(i===actif?' actif':servis.includes(n)?' servi':'');
-    e.textContent=n;e.style.left=50+42*Math.cos(a)+'%';e.style.top=50+42*Math.sin(a)+'%';
-    $('cercle').append(e);
-  });
-  $('total').textContent=m.length*100+' DH';
-  $('liste').replaceChildren(...servis.map(n=>{const l=document.createElement('li');l.textContent=n;return l}));
-  $('tour').disabled=occupe||m.length<2||m.every(n=>servis.includes(n));
-  $('twist').disabled=occupe||!etat.gagnant;
-  $('demo').disabled=servis.length>0||m.length>=15;
-  $('reset').disabled=occupe;
-  dire(etat.message||'Scannez le QR code pour rejoindre : '+m.length+' sur 15.');
-  $('votes').textContent=etat.imprevu?CHOIX.map((c,i)=>c+' : '+Object.values(votes).filter(v=>v===i).length).join(' | '):'';
-  if(!hote)telephone();
-}
-function telephone(){
-  const moi=Object.values(slots).find(x=>x.uid===uid);
-  $('pseudo').hidden=$('ajouter').hidden=!!moi;
-  $('choix').textContent='';
-  if(!moi){$('moi').textContent=(etat.servis?'La daret a déjà commencé.':'');return}
-  $('moi').textContent=etat.gagnant===moi.nom?'Mabrouk '+moi.nom+', c’est ton tour !':etat.message||'Marhba '+moi.nom+' ! Regarde le grand écran.';
-  if(etat.imprevu)CHOIX.forEach((c,i)=>{
-    const b=document.createElement('button');b.textContent=(votes[uid]===i?'✓ ':'')+c;
-    b.onclick=()=>set(r('votes/'+uid),i);$('choix').append(b);
-  });
+const Q=[['Le gagnant a encaissé et son téléphone est éteint.','L’exclure','Payer à sa place','Appeler sa mère'],['Un membre dit : « la semaine prochaine, promis ».','Attendre','Pénalité : il offre le thé','Changer l’ordre'],['Une membre se marie et veut passer avant tout le monde.','Accepter','Voter','Refuser avec un cadeau']];
+let uid,d={},ouvert=false,angle=0,tourne=false;
+const slots=()=>Object.entries(d.slots||{}),etat=()=>d.etat||{},lim=()=>d.limite||15;
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+const msg=t=>$('msg').textContent=$('info').textContent=t;
+['Tableau de bord','Participants','Cotisations','Les tours','Imprévus et votes','Historique','Les règles','La daret et l’IA'].forEach((n,i)=>{const b=el('button',n);b.onclick=()=>voir(i);document.querySelector('nav').append(b)});
+function voir(i){ouvert=true;$('accueil').hidden=true;$('app').hidden=false;document.querySelectorAll('main>.page').forEach((p,j)=>p.hidden=i!==j);document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',i===j))}
+function dessiner(){
+ if(tourne)return;
+ const s=slots(),e=etat(),servis=e.servis||[],pay=d.paiements||{},moi=s.find(([,x])=>x.uid===uid);
+ if(!hote){if(moi&&!ouvert)voir(0);if(!moi&&ouvert&&d.slots===null){ouvert=false;$('app').hidden=true;$('accueil').hidden=false}}
+ msg(e.message||(moi?'Marhba '+moi[1].nom+' !':s.length+' participants sur '+lim()));
+ $('pot').textContent=s.filter(([i])=>pay[i]).length*100+' DH';
+ $('num').textContent=servis.length+' / '+s.length;$('gagnant').textContent=e.gagnant||'Personne';
+ $('payer').hidden=!moi;if(moi){$('payer').disabled=!!pay[moi[0]];$('payer').onclick=()=>set(r('paiements/'+moi[0]),true)}
+ const plein=s.length>=lim()||servis.length>0;
+ $('qr').hidden=plein;$('qrtitre').textContent=plein?(servis.length?'La daret a commencé':'La daret est complète'):'Scannez pour rejoindre';
+ $('compte').textContent=$('compte2').textContent=s.length+' / '+lim()+' places';
+ $('gens').replaceChildren(...s.map(([,x])=>el('li',x.nom)));
+ $('paie').replaceChildren(...s.map(([i,x])=>{const l=el('li',x.nom+(pay[i]?' : payé':' : en attente'));if(hote&&!pay[i]){const b=el('button','Marquer payé');b.onclick=()=>set(r('paiements/'+i),true);l.append(b)}return l}));
+ $('histo').replaceChildren(...servis.map(n=>el('li',n+' a reçu la cagnotte')));
+ const noms=s.map(([,x])=>x.nom),n=noms.length||1;
+ $('roue').style.background='conic-gradient('+Array.from({length:n},(_,i)=>`${['#083d34','#b5522f','#1d6b8f'][i%3]} ${i*360/n}deg ${(i+1)*360/n}deg`)+')';
+ $('roue').replaceChildren(...noms.map((x,i)=>{const t=el('span',(servis.includes(x)?'✓ ':'')+x);t.style.transform=`rotate(${(i+.5)*360/n-90}deg) translateY(-50%)`;return t}));
+ $('tirer').disabled=s.length<2||noms.every(x=>servis.includes(x))||!s.every(([i])=>pay[i]);
+ const q=Q[e.imprevu],v=Object.values(d.votes||{});
+ $('question').textContent=q?q[0]:'En attente d’un imprévu.';
+ $('votes').replaceChildren(...(q?q.slice(1):[]).map((c,i)=>{const k=v.filter(x=>x===i).length,box=el('div','');box.className='barre';const b=el('button',c+' ('+k+')');b.disabled=!moi;b.onclick=()=>set(r('votes/'+uid),i);const bar=el('i','');bar.style.width=(v.length?k/v.length*100:0)+'%';box.append(b,bar);return box}));
 }
 async function rejoindre(nom,qui){
-  nom=nom.trim();
-  if(!nom)return;
-  if(membres().includes(nom))return $('moi').textContent='Ce pseudo est déjà pris.';
-  for(let i=0;i<15;i++){
-    if(slots[i])continue;
-    try{await set(r('slots/'+i),{uid:qui,nom});return}catch(e){}
-  }
-  $('moi').textContent='Impossible de rejoindre : daret complète ou déjà commencée.';
+ const s=(await get(r('slots'))).val()||{};
+ if(Object.values(s).some(x=>x.uid===qui))return;
+ if(Object.values(s).some(x=>x.nom===nom))return msg('Ce nom est déjà pris.');
+ for(let i=0;i<lim();i++){if(s[i])continue;try{await set(r('slots/'+i),{uid:qui,nom});return}catch(e){}}
+ msg('La daret est complète ou a déjà commencé.');
 }
-$('ajouter').onclick=()=>uid&&rejoindre($('pseudo').value,uid);
-$('demo').onclick=async()=>{for(const n of ['Yassine','Salma','Simo','Khadija','Amine'])await rejoindre(n,'test')};
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>voir(b.dataset.page));
-$('tour').onclick=()=>{
-  const m=membres(),servis=etat.servis||[],libres=m.filter(n=>!servis.includes(n));
-  const g=libres[Math.floor(Math.random()*libres.length)];
-  occupe=true;let k=0;dire('Chkoun li ghadi ychedd ?');
-  const t=setInterval(()=>{
-    if(++k<22)return dessiner(k%m.length);
-    clearInterval(t);occupe=false;
-    remove(r('votes'));
-    set(r('etat'),{servis:[...servis,g],gagnant:g,imprevu:false,message:'Mabrouk '+g+' ! '+m.length*100+' DH pour toi. Tes amis te surveillent 👀'});
-  },110);
+async function entrer(mode){
+ const nom=$('nom').value.trim(),mail=nom.toLowerCase()+'@daret.test',mdp=$('mdp').value;
+ if(!nom)return msg('Écrivez un nom.');
+ if(mode&&!/^[a-zA-Z0-9_]+$/.test(nom))return msg('Pour un compte : lettres sans accent, chiffres ou _.');
+ try{
+  const c=mode===1?await signInWithEmailAndPassword(auth,mail,mdp):mode===2?await createUserWithEmailAndPassword(auth,mail,mdp):auth.currentUser?{user:auth.currentUser}:await signInAnonymously(auth);
+  uid=c.user.uid;await rejoindre(nom,uid);dessiner();
+ }catch(e){msg('Échec : vérifiez le nom et le mot de passe.')}
+}
+$('login').onclick=()=>entrer(1);$('signup').onclick=()=>entrer(2);$('rapide').onclick=()=>entrer(0);
+$('ouvrir').onclick=()=>voir(0);
+$('l10').onclick=()=>slots().length<=10&&set(r('limite'),10);$('l15').onclick=()=>set(r('limite'),15);
+$('test').onclick=async()=>{for(const n of ['Yassine','Salma','Simo','Khadija','Amine'])await rejoindre(n,'test-'+n)};
+$('tous').onclick=()=>slots().forEach(([i])=>set(r('paiements/'+i),true));
+$('tirer').onclick=()=>{
+ const noms=slots().map(([,x])=>x.nom),servis=etat().servis||[],libres=noms.filter(x=>!servis.includes(x));
+ const g=libres[Math.floor(Math.random()*libres.length)],cible=360-(noms.indexOf(g)+.5)*360/noms.length;
+ angle+=1800+(cible-angle%360+360)%360;tourne=true;$('tirer').disabled=true;msg('Chkoun li ghadi ychedd ?');$('roue').style.transform=`rotate(${angle}deg)`;
+ setTimeout(()=>{tourne=false;remove(r('paiements'));set(r('etat'),{servis:[...servis,g],gagnant:g,message:'Mabrouk '+g+' ! '+noms.length*100+' DH pour toi 🎉'})},4200);
 };
-$('twist').onclick=()=>set(r('etat'),{...etat,imprevu:true,message:etat.gagnant+' a encaissé… et son téléphone est éteint. Que fait-on ?'});
-$('reset').onclick=()=>['slots','etat','votes'].forEach(p=>remove(r(p)));
-voir('accueil');
-try{
-  uid=(await signInAnonymously(getAuth(app))).user.uid;
-  if(hote){
-    await set(r('hote'),uid).catch(()=>{});
-    if((await get(r('hote'))).val()!==uid)throw new Error('un autre appareil est déjà le présentateur');
-    $('pseudo').hidden=$('ajouter').hidden=true;
-    const b=document.createElement('button');b.textContent='Ouvrir la daret';
-    b.onclick=()=>voir('cotisation');$('choix').append(b);
-  }
-  const suivre=(p,f)=>onValue(r(p),s=>{f(s.val()||{});if(!occupe)dessiner()});
-  suivre('slots',v=>slots=v);suivre('etat',v=>etat=v);suivre('votes',v=>votes=v);
-}catch(e){$('moi').textContent='Connexion impossible : '+e.message}
-if(hote){
-  const u=location.origin+location.pathname;
-  $('qr').textContent='';new QRCode($('qr'),{text:u,width:224,height:224});
-}else $('zoneqr').hidden=true;
-</script>
-</body>
-</html>
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{await remove(r('votes'));set(r('etat'),{...etat(),imprevu:+b.dataset.i})});
+$('reset').onclick=()=>['slots','etat','votes','paiements'].forEach(p=>remove(r(p)));
+let suivi=false;
+onAuthStateChanged(auth,async u=>{
+ if(!u){if(hote)signInAnonymously(auth);return}
+ uid=u.uid;
+ if(hote){await set(r('hote'),uid).catch(()=>{});if((await get(r('hote'))).val()!==uid)return msg('Cet appareil n’est pas le présentateur.');$('ouvrir').hidden=false}
+ if(!suivi){suivi=true;for(const k of ['slots','etat','votes','paiements','limite'])onValue(r(k),s=>{d[k]=s.val();dessiner()})}
+});
+document.querySelectorAll('.h').forEach(e=>e.hidden=!hote);
+if(hote){$('form').hidden=true;new QRCode($('qr'),{text:location.origin+location.pathname,width:240,height:240})}else $('zoneqr').hidden=true;
+</script></body></html>
