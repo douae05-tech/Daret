@@ -35,7 +35,7 @@ ul,ol{list-style-position:inside;width:100%}li{padding:9px 0;border-bottom:1px s
 </section>
 <div id="app" hidden><nav></nav><main><p id="msg" aria-live="polite"></p>
 <div class="page" id="p0"><h2>Tableau de bord</h2><div class="stats"><div>Cagnotte<b class="gros" id="pot"></b></div><div>Tour<b class="gros" id="num"></b></div><div>Dernier bénéficiaire<b class="gros" id="gagnant"></b></div></div><button id="payer">Cotiser 100 DH</button></div>
-<div class="page" id="p1"><h2>Participants</h2><p id="compte2"></p><ol id="gens"></ol><div class="h"><button id="l10">10 places</button> <button id="l15">15 places</button> <button id="test" class="sec">Ajouter 5 joueurs test</button></div></div>
+<div class="page" id="p1"><h2>Participants</h2><p id="compte2"></p><ol id="gens"></ol><div class="h"><button id="l5">5 places (test)</button> <button id="l10">10 places</button> <button id="l15">15 places</button> <button id="test" class="sec">Ajouter 5 joueurs test</button></div></div>
 <div class="page" id="p2"><h2>Cotisations</h2><ul id="paie"></ul><button class="h" id="tous">Tout le monde a payé</button></div>
 <div class="page" id="p3"><h2>Les tours</h2><div class="aiguille">▼</div><div id="roue"></div><button class="h" id="tirer">Lancer le tirage</button></div>
 <div class="page" id="p4"><h2>Imprévus et votes</h2><div class="h"><button data-i="0">Téléphone éteint</button> <button data-i="1">Retard de paiement</button> <button data-i="2">Mariage surprise</button></div><p id="question"></p><div id="votes" class="page"></div></div>
@@ -81,6 +81,7 @@ function dessiner(){
  $('votes').replaceChildren(...(q?q.slice(1):[]).map((c,i)=>{const k=v.filter(x=>x===i).length,box=el('div','');box.className='barre';const b=el('button',c+' ('+k+')');b.disabled=!moi;b.onclick=()=>set(r('votes/'+uid),i);const bar=el('i','');bar.style.width=(v.length?k/v.length*100:0)+'%';box.append(b,bar);return box}));
 }
 async function rejoindre(nom,qui){
+ d.limite=(await get(r('limite'))).val();
  const s=(await get(r('slots'))).val()||{};
  if(Object.values(s).some(x=>x.uid===qui))return;
  if(Object.values(s).some(x=>x.nom===nom))return msg('Ce nom est déjà pris.');
@@ -101,7 +102,7 @@ async function entrer(mode){
 }
 $('login').onclick=()=>entrer(1);$('signup').onclick=()=>entrer(2);$('rapide').onclick=()=>entrer(0);
 $('ouvrir').onclick=()=>voir(0);
-$('l10').onclick=()=>slots().length<=10&&set(r('limite'),10);$('l15').onclick=()=>set(r('limite'),15);
+$('l5').onclick=()=>slots().length<=5&&set(r('limite'),5);$('l10').onclick=()=>slots().length<=10&&set(r('limite'),10);$('l15').onclick=()=>set(r('limite'),15);
 $('test').onclick=async()=>{for(const n of ['Yassine','Salma','Simo','Khadija','Amine'])await rejoindre(n,'test-'+n)};
 $('tous').onclick=()=>slots().forEach(([i])=>set(r('paiements/'+i),true));
 $('tirer').onclick=()=>{
