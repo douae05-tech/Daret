@@ -23,6 +23,12 @@ ul,ol{list-style-position:inside;width:100%}li{padding:9px 0;border-bottom:1px s
 .barre{width:100%}.barre i{display:block;height:14px;background:var(--t);border-radius:7px;transition:width .4s}
 @media(max-width:700px){#app{grid-template-columns:1fr;padding:8px}nav{flex-direction:row;flex-wrap:wrap}main{padding:18px}}
 @media(prefers-reduced-motion:reduce){#roue{transition:none}}
+#fete{position:fixed;inset:0;z-index:9;background:#000b;display:grid;place-items:center;padding:20px;text-align:center;overflow:hidden}
+#fete>div{background:var(--c);border:8px double var(--o);border-radius:24px;padding:40px;display:grid;gap:18px;position:relative;z-index:1;max-width:700px}
+#fete h1{font-size:clamp(2.5rem,9vw,5rem)}#fete p{font-size:1.6rem}
+#fete i{position:absolute;top:-20px;width:12px;height:18px;animation:tombe 3s linear infinite}
+@keyframes tombe{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){#fete i{display:none}}
 </style></head><body>
 <section id="accueil">
 <div class="arche"><h1>Daret</h1><p id="info">L’épargne marocaine, en direct.</p>
@@ -57,10 +63,20 @@ const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
 const msg=t=>$('msg').textContent=$('info').textContent=t;
 ['Tableau de bord','Participants','Cotisations','Les tours','Imprévus et votes','Historique','Les règles','La daret et l’IA'].forEach((n,i)=>{const b=el('button',n);b.onclick=()=>voir(i);document.querySelector('nav').append(b)});
 function voir(i){ouvert=true;$('accueil').hidden=true;$('app').hidden=false;document.querySelectorAll('main>.page').forEach((p,j)=>p.hidden=i!==j);document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',i===j))}
+let vu;
+function fete(g,total,moi){
+ $('fete')?.remove();
+ const f=el('div',''),boite=el('div',''),ok=el('button','Yallah, on continue');f.id='fete';
+ boite.append(el('h1','Mabrouk '+g+' !'),el('p',moi?'C’est ton tour : '+total+' DH pour toi ! 💰':total+' DH pour toi ! Tes amis te surveillent 👀'),ok);
+ ok.onclick=()=>f.remove();f.append(boite);
+ for(let i=0;i<60;i++){const c=el('i','');c.style.cssText=`left:${Math.random()*100}%;background:${['#e8b84b','#b5522f','#2a9d8f','#fff'][i%4]};animation-delay:${Math.random()*3}s`;f.append(c)}
+ document.body.append(f);
+}
 function dessiner(){
  if(tourne)return;
  const s=slots(),e=etat(),servis=e.servis||[],pay=d.paiements||{},moi=s.find(([,x])=>x.uid===uid);
  if(!hote){if(moi&&!ouvert)voir(0);if(!moi&&ouvert&&d.slots===null){ouvert=false;$('app').hidden=true;$('accueil').hidden=false}}
+ if('etat' in d){if(vu!==undefined&&servis.length>vu)fete(e.gagnant,s.length*100,moi&&moi[1].nom===e.gagnant);vu=servis.length}
  msg(e.message||(moi?'Marhba '+moi[1].nom+' !':s.length+' participants sur '+lim()));
  $('pot').textContent=s.filter(([i])=>pay[i]).length*100+' DH';
  $('num').textContent=servis.length+' / '+s.length;$('gagnant').textContent=e.gagnant||'Personne';
