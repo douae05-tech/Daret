@@ -32,7 +32,7 @@ ul,ol{list-style-position:inside;width:100%}li{padding:9px 0;border-bottom:1px s
 </style></head><body>
 <section id="accueil">
 <div class="arche"><h1>Daret</h1><p id="info">L’épargne marocaine, en direct.</p>
-<div id="form" style="display:contents">
+<div id="form" hidden>
 <input id="nom" maxlength="12" placeholder="Nom d’utilisateur" aria-label="Nom d’utilisateur">
 <input id="mdp" type="password" placeholder="Mot de passe (6 caractères)" aria-label="Mot de passe">
 <button id="login">Se connecter</button><button id="signup" class="sec">Créer un compte</button><button id="rapide" class="sec">Entrer avec un pseudo</button></div>
@@ -131,9 +131,9 @@ document.querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{await remov
 $('reset').onclick=()=>['slots','etat','votes','paiements'].forEach(p=>remove(r(p)));
 let suivi=false;
 onAuthStateChanged(auth,async u=>{
- if(!u||(hote&&u.isAnonymous))return;
+ if(!u){signInAnonymously(auth).catch(()=>msg('Connexion impossible, vérifiez Internet.'));return}
  uid=u.uid;
- if(hote){await set(r('hote'),uid).catch(()=>{});if((await get(r('hote'))).val()!==uid)return msg('Un autre compte est déjà le présentateur.');$('ouvrir').hidden=false;$('form').hidden=true}
+ if(hote){await set(r('hote'),uid).catch(()=>{});if((await get(r('hote'))).val()!==uid)return msg('Un autre appareil est déjà le présentateur.');$('ouvrir').hidden=false;$('form').hidden=true}
  if(!suivi){suivi=true;for(const k of ['slots','etat','votes','paiements','limite'])onValue(r(k),s=>{d[k]=s.val();dessiner()})}
 });
 document.querySelectorAll('.h').forEach(e=>e.hidden=!hote);
