@@ -29,17 +29,20 @@ ul,ol{list-style-position:inside;width:100%}li{padding:9px 0;border-bottom:1px s
 #fete i{position:absolute;top:-20px;width:12px;height:18px;animation:tombe 3s linear infinite}
 @keyframes tombe{to{transform:translateY(105vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){#fete i{display:none}}
+
+body{background:#edf3ef;color:#173b31}#app{max-width:1500px;margin:auto;grid-template-columns:250px minmax(0,1fr);gap:24px}nav{background:#083d34;border-radius:22px;padding:20px;align-self:start;position:sticky;top:20px}nav:before{content:'DARET • دارْت';color:#e8b84b;font-size:26px;font-weight:700;padding:12px 8px 24px}main{background:white;box-shadow:0 8px 32px #083d3410;min-height:80vh}button{transition:filter .2s}button:hover{filter:brightness(1.12)}.stats div{background:#f0f6f2;color:#173b31;border:1px solid #dce8df}.gros{color:#083d34}.toolbar{display:flex;gap:8px;flex-wrap:wrap;width:100%;align-items:center}.panel{border:1px solid #dce8df;border-radius:16px;padding:20px;width:100%;display:grid;gap:12px}progress{width:100%;height:20px;accent-color:#087f65}select{font:inherit;padding:10px;border-radius:10px;border:1px solid #ccc}#accueil{background:#083d34}#roue{max-width:360px}#roue span{font-size:12px;padding-left:38px}#msg{color:#536b61} @media(max-width:700px){#app{grid-template-columns:1fr;padding:10px}nav{position:static;padding:10px}nav:before{width:100%;padding:5px}main{padding:16px}.stats div{min-width:120px}}
 </style></head><body>
 <section id="accueil">
 <div class="arche"><h1>Daret</h1><p id="info">L’épargne marocaine, en direct.</p>
-<div id="form" style="display:contents">
-<input id="nom" maxlength="12" placeholder="Votre pseudo" aria-label="Votre pseudo">
-<button id="rapide" class="sec">Rejoindre la daret</button></div>
+<div id="form" hidden>
+<input id="nom" maxlength="12" placeholder="Nom d’utilisateur" aria-label="Nom d’utilisateur">
+<input id="mdp" type="password" placeholder="Mot de passe (6 caractères)" aria-label="Mot de passe">
+<button id="login">Se connecter</button><button id="signup" class="sec">Créer un compte</button><button id="rapide" class="sec">Entrer avec un pseudo</button></div>
 <button id="ouvrir" hidden>Ouvrir la daret</button></div>
 <div class="qrbox" id="zoneqr"><h2 id="qrtitre">Scannez pour rejoindre</h2><div id="qr"></div><p id="compte"></p></div>
 </section>
-<div id="app" hidden><nav></nav><main><p id="msg" aria-live="polite"></p>
-<div class="page" id="p0"><h2>Tableau de bord</h2><div class="stats"><div>Cagnotte<b class="gros" id="pot"></b></div><div>Tour<b class="gros" id="num"></b></div><div>Dernier bénéficiaire<b class="gros" id="gagnant"></b></div></div><button id="payer">Cotiser 100 DH</button></div>
+<div id="app" hidden><nav></nav><main><div class="toolbar"><button id="audio" class="sec">🔊 Activer la voix</button><select id="langue" aria-label="Langue audio"><option value="fr-FR">Français</option><option value="ar-MA">Darija / arabe</option></select><button id="stopaudio" class="sec">Arrêter audio</button></div><p id="msg" aria-live="polite"></p>
+<div class="page" id="p0"><h2>Tableau de bord</h2><div class="stats"><div>Cagnotte<b class="gros" id="pot"></b></div><div>Tour<b class="gros" id="num"></b></div><div>Dernier bénéficiaire<b class="gros" id="gagnant"></b></div></div><button id="payer">Déclarer ma cotisation</button><div class="panel"><h3>Progression du tour</h3><progress id="progress" max="100" value="0"></progress><p id="progressTxt"></p><p id="echeance"></p><button id="rappel" class="sec">🔊 Écouter le rappel</button></div></div>
 <div class="page" id="p1"><h2>Participants</h2><p id="compte2"></p><ol id="gens"></ol><div class="h"><button id="l5">5 places (test)</button> <button id="l10">10 places</button> <button id="l15">15 places</button> <button id="test" class="sec">Ajouter 5 joueurs test</button></div></div>
 <div class="page" id="p2"><h2>Cotisations</h2><ul id="paie"></ul><button class="h" id="tous">Tout le monde a payé</button></div>
 <div class="page" id="p3"><h2>Les tours</h2><div class="aiguille">▼</div><div id="roue"></div><button class="h" id="tirer">Lancer le tirage</button></div>
@@ -47,25 +50,26 @@ ul,ol{list-style-position:inside;width:100%}li{padding:9px 0;border-bottom:1px s
 <div class="page" id="p5"><h2>Historique</h2><ol id="histo"></ol><button class="h" id="reset">Recommencer la daret</button></div>
 <div class="page" id="p6"><h2>Les règles</h2><ul><li>Chacun cotise le même montant à chaque tour.</li><li>Un seul membre reçoit la cagnotte par tour.</li><li>Chacun la reçoit une seule fois, puis continue de cotiser.</li><li>Pas d’intérêts : la daret repose sur la confiance.</li></ul></div>
 <div class="page" id="p7"><h2>La daret et l’IA</h2><ul><li>Rappeler les cotisations au bon moment.</li><li>Proposer un ordre des tours selon les urgences déclarées.</li><li>Détecter les risques de retard, avec l’accord des membres.</li><li>Question ouverte : un algorithme peut-il remplacer la confiance ?</li></ul></div>
-</main></div>
+<div class="page" id="p8"><h2>Paramètres et outils</h2><div class="panel h"><label>Montant par membre (DH)<input id="montant" type="number" min="1" max="100000" value="100"></label><label>Prochaine échéance <input id="date" type="date"></label><button id="saveSettings">Enregistrer</button></div><div class="panel"><h3>Export et partage</h3><button id="export" class="sec">Exporter les cotisations CSV</button><button id="share" class="sec">Copier le lien de participation</button><label>Lire un fichier audio local <input id="audiofile" type="file" accept="audio/*"></label><audio id="player" controls preload="none"></audio><p>Les fichiers audio restent sur cet appareil.</p></div></div></main></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInAnonymously,signInWithEmailAndPassword,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {getDatabase,ref,set,remove,onValue,get} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+import {getDatabase,ref,set,remove,onValue,get,runTransaction,update} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 const app=initializeApp({apiKey:"AIzaSyAo2WrSRjp5KiPs_ilGail1JESmKl6rcZE",authDomain:"daret-f9f39.firebaseapp.com",databaseURL:"https://daret-f9f39-default-rtdb.firebaseio.com",projectId:"daret-f9f39",appId:"1:579583935506:web:2c7f494acfefea3b6a84cb"});
 const $=id=>document.getElementById(id),db=getDatabase(app),auth=getAuth(app),r=p=>ref(db,'daret/'+p);
-const hote=false;
+const hote=!location.pathname.endsWith("rejoindre.html") && !new URLSearchParams(location.search).has("p");
 const Q=[['Le gagnant a encaissé et son téléphone est éteint.','L’exclure','Payer à sa place','Appeler sa mère'],['Un membre dit : « la semaine prochaine, promis ».','Attendre','Pénalité : il offre le thé','Changer l’ordre'],['Une membre se marie et veut passer avant tout le monde.','Accepter','Voter','Refuser avec un cadeau']];
 let uid,d={},ouvert=false,angle=0,tourne=false;
+const montant=()=>Number(d.config?.montant)||100;
 const slots=()=>Object.entries(d.slots||{}),etat=()=>d.etat||{},lim=()=>d.limite||15;
 const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
 const msg=t=>$('msg').textContent=$('info').textContent=t;
-['Tableau de bord','Participants','Cotisations','Les tours','Imprévus et votes','Historique','Les règles','La daret et l’IA'].forEach((n,i)=>{const b=el('button',n);b.onclick=()=>voir(i);document.querySelector('nav').append(b)});
+['Tableau de bord','Participants','Cotisations','Les tours','Imprévus et votes','Historique','Les règles','La daret et l’IA','Paramètres'].forEach((n,i)=>{const b=el('button',n);b.onclick=()=>voir(i);document.querySelector('nav').append(b)});
 function voir(i){ouvert=true;$('accueil').hidden=true;$('app').hidden=false;document.querySelectorAll('main>.page').forEach((p,j)=>p.hidden=i!==j);document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',i===j))}
 let vu;
 function fete(g,total,moi){
- $('fete')?.remove();
+ $('fete')?.remove(); parler('Félicitations '+g+' ! La cagnotte est de '+total+' dirhams.', 'مبروك '+g+' ! مجموع الدارت '+total+' درهم');
  const f=el('div',''),boite=el('div',''),ok=el('button','Yallah, on continue');f.id='fete';
  boite.append(el('h1','Mabrouk '+g+' !'),el('p',moi?'C’est ton tour : '+total+' DH pour toi ! 💰':total+' DH pour toi ! Tes amis te surveillent 👀'),ok);
  ok.onclick=()=>f.remove();f.append(boite);
@@ -76,12 +80,13 @@ function dessiner(){
  if(tourne)return;
  const s=slots(),e=etat(),servis=e.servis||[],pay=d.paiements||{},moi=s.find(([,x])=>x.uid===uid);
  if(!hote){if(moi&&!ouvert)voir(0);if(!moi&&ouvert&&d.slots===null){ouvert=false;$('app').hidden=true;$('accueil').hidden=false}}
- if('etat' in d){if(vu!==undefined&&servis.length>vu)fete(e.gagnant,s.length*100,moi&&moi[1].nom===e.gagnant);vu=servis.length}
+ if('etat' in d){if(vu!==undefined&&servis.length>vu)fete(e.gagnant,s.length*montant(),moi&&moi[1].nom===e.gagnant);vu=servis.length}
  msg(e.message||(moi?'Marhba '+moi[1].nom+' !':s.length+' participants sur '+lim()));
- $('pot').textContent=s.filter(([i])=>pay[i]).length*100+' DH';
+ $('pot').textContent=s.filter(([i])=>pay[i]).length*montant()+' DH';
  $('num').textContent=servis.length+' / '+s.length;$('gagnant').textContent=e.gagnant||'Personne';
- $('payer').hidden=!moi;if(moi){$('payer').disabled=!!pay[moi[0]];$('payer').onclick=()=>set(r('paiements/'+moi[0]),true)}
- const plein=s.length>=lim()||servis.length>0;
+ $('payer').textContent='Déclarer ma cotisation de '+montant()+' DH';$('payer').hidden=!moi;if(moi){$('payer').disabled=!!pay[moi[0]];$('payer').onclick=()=>set(r('paiements/'+moi[0]),true)}
+ const nb=s.filter(([i])=>pay[i]).length;$('progress').value=s.length?100*nb/s.length:0;$('progressTxt').textContent=nb+' / '+s.length+' cotisations déclarées • reste '+(s.length-nb)*montant()+' DH';$('echeance').textContent=d.config?.date?'Échéance : '+d.config.date:'Échéance non définie';
+  const plein=s.length>=lim()||servis.length>0;
  $('qr').hidden=plein;$('qrtitre').textContent=plein?(servis.length?'La daret a commencé':'La daret est complète'):'Scannez pour rejoindre';
  $('compte').textContent=$('compte2').textContent=s.length+' / '+lim()+' places';
  $('gens').replaceChildren(...s.map(([,x])=>el('li',x.nom)));
@@ -100,11 +105,11 @@ async function rejoindre(nom,qui){
  const s=(await get(r('slots'))).val()||{};
  if(Object.values(s).some(x=>x.uid===qui))return;
  if(Object.values(s).some(x=>x.nom===nom))return msg('Ce nom est déjà pris.');
- for(let i=0;i<lim();i++){if(s[i])continue;try{await set(r('slots/'+i),{uid:qui,nom});return}catch(e){}}
+ for(let i=0;i<lim();i++){if(s[i])continue;try{const result=await runTransaction(r('slots/'+i),v=>v?undefined:{uid:qui,nom});if(result.committed)return}catch(e){}}
  msg('La daret est complète ou a déjà commencé.');
 }
 async function entrer(mode){
- const nom=$('nom').value.trim(),mdp='';
+ const nom=$('nom').value.trim(),mdp=$('mdp').value;
  if(!nom)return msg('Écrivez un nom.');
  try{
   if(mode){
@@ -115,27 +120,36 @@ async function entrer(mode){
   }
  }catch(e){msg('Échec : vérifiez le nom et le mot de passe.')}
 }
-$('rapide').onclick=()=>entrer(0);
+$('login').onclick=()=>entrer(1);$('signup').onclick=()=>entrer(2);$('rapide').onclick=()=>entrer(0);
 $('ouvrir').onclick=()=>voir(0);
 $('l5').onclick=()=>slots().length<=5&&set(r('limite'),5);$('l10').onclick=()=>slots().length<=10&&set(r('limite'),10);$('l15').onclick=()=>set(r('limite'),15);
 $('test').onclick=async()=>{for(const n of ['Yassine','Salma','Simo','Khadija','Amine'])await rejoindre(n,'test-'+n)};
-$('tous').onclick=()=>slots().forEach(([i])=>set(r('paiements/'+i),true));
+$('tous').onclick=()=>{if(confirm('Confirmer toutes les cotisations déclarées ?'))update(r('paiements'),Object.fromEntries(slots().map(([i])=>[i,true])))};
 $('tirer').onclick=()=>{
  const noms=slots().map(([,x])=>x.nom),servis=etat().servis||[],libres=noms.filter(x=>!servis.includes(x));
  const g=libres[Math.floor(Math.random()*libres.length)],cible=360-(noms.indexOf(g)+.5)*360/noms.length;
- angle+=1800+(cible-angle%360+360)%360;tourne=true;$('tirer').disabled=true;msg('Chkoun li ghadi ychedd ?');$('roue').style.transform=`rotate(${angle}deg)`;
- setTimeout(()=>{tourne=false;remove(r('paiements'));set(r('etat'),{servis:[...servis,g],gagnant:g,message:'Mabrouk '+g+' ! '+noms.length*100+' DH pour toi 🎉'})},4200);
+ angle+=1800+(cible-angle%360+360)%360;tourne=true;$('tirer').disabled=true;msg('Chkoun li ghadi ychedd ?');parler('Qui va recevoir la cagnotte ?', 'شكون اللي غادي يشد الدارت؟');$('roue').style.transform=`rotate(${angle}deg)`;
+ setTimeout(()=>{tourne=false;update(r(''),{paiements:null,etat:{servis:[...servis,g],gagnant:g,message:'Mabrouk '+g+' ! '+noms.length*montant()+' DH pour toi 🎉'}}).catch(()=>msg('Tirage non enregistré'))},4200);
 };
 document.querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{await remove(r('votes'));set(r('etat'),{...etat(),imprevu:+b.dataset.i})});
-$('reset').onclick=()=>['slots','etat','votes','paiements'].forEach(p=>remove(r(p)));
+$('reset').onclick=()=>{if(confirm('Effacer les participants et l’historique ?'))update(r(''),{slots:null,etat:null,votes:null,paiements:null})};
+let vocal=false, audioURL;
+function parler(fr,ar,force=false){if((!vocal&&!force)||!('speechSynthesis' in window))return;const lang=$('langue').value;const u=new SpeechSynthesisUtterance(lang==='ar-MA'?ar:fr);u.lang=lang;const voices=speechSynthesis.getVoices();u.voice=voices.find(v=>v.lang===lang)||voices.find(v=>v.lang.startsWith(lang.slice(0,2)))||null;speechSynthesis.cancel();speechSynthesis.speak(u)}
+$('audio').onclick=()=>{if(!('speechSynthesis' in window))return msg('Synthèse vocale indisponible.');vocal=!vocal;$('audio').textContent=vocal?'🔊 Voix activée':'🔊 Activer la voix';if(vocal)parler('Bienvenue dans Daret','مرحبا بكم في الدارت');else speechSynthesis.cancel()};
+$('stopaudio').onclick=()=>{window.speechSynthesis?.cancel();$('player').pause()};
+$('rappel').onclick=()=>parler('Chaque membre doit cotiser '+montant()+' dirhams. '+$('progressTxt').textContent,'كل واحد خاصو يخلص '+montant()+' درهم',true);
+$('audiofile').onchange=()=>{if(audioURL)URL.revokeObjectURL(audioURL);const f=$('audiofile').files[0];if(f){audioURL=URL.createObjectURL(f);$('player').src=audioURL}};
+$('saveSettings').onclick=async()=>{const m=Number($('montant').value);if(!Number.isInteger(m)||m<1||m>100000)return msg('Montant invalide');if((etat().servis||[]).length||Object.values(d.paiements||{}).some(Boolean))return msg('Impossible de modifier après une cotisation ou un tirage.');try{await set(r('config'),{montant:m,date:$('date').value});msg('Paramètres enregistrés')}catch(e){msg('Enregistrement refusé par Firebase')}};
+$('share').onclick=async()=>{try{await navigator.clipboard.writeText(new URL('rejoindre.html',location.href).href);msg('Lien copié')}catch(e){msg('Lien : '+new URL('rejoindre.html',location.href).href)}};
+$('export').onclick=()=>{const cell=x=>'"'+String(x).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';const rows=[['Participant','Cotisation déclarée','Montant DH'],...slots().map(([i,x])=>[x.nom,d.paiements?.[i]?'Oui':'Non',montant()])];const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(cell).join(';')).join('\n')],{type:'text/csv;charset=utf-8'}));const a=el('a','');a.href=url;a.download='daret-cotisations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 let suivi=false;
 onAuthStateChanged(auth,async u=>{
- if(!u||(hote&&u.isAnonymous))return;
+ if(!u){signInAnonymously(auth).catch(()=>msg('Connexion impossible, vérifiez Internet.'));return}
  uid=u.uid;
- if(hote){await set(r('hote'),uid).catch(()=>{});if((await get(r('hote'))).val()!==uid)return msg('Un autre compte est déjà le présentateur.');$('ouvrir').hidden=false;$('form').hidden=true}
- if(!suivi){suivi=true;for(const k of ['slots','etat','votes','paiements','limite'])onValue(r(k),s=>{d[k]=s.val();dessiner()})}
+ if(hote){await runTransaction(r('hote'),v=>v||uid).catch(()=>{});if((await get(r('hote'))).val()!==uid)return msg('Un autre appareil est déjà le présentateur.');$('ouvrir').hidden=false;$('form').hidden=true}
+ if(!suivi){suivi=true;for(const k of ['slots','etat','votes','paiements','limite','config'])onValue(r(k),s=>{d[k]=s.val();dessiner()})}
 });
 document.querySelectorAll('.h').forEach(e=>e.hidden=!hote);
-if(!hote){$('nom').placeholder='Votre pseudo';$('rapide').textContent='Rejoindre la daret'}else $('rapide').hidden=true;
+if(!hote){$('mdp').hidden=$('login').hidden=$('signup').hidden=true;$('nom').placeholder='Votre pseudo';$('rapide').textContent='Rejoindre la daret'}else $('rapide').hidden=true;
 if(hote){new QRCode($('qr'),{text:new URL('rejoindre.html',location.href).href,width:240,height:240})}else $('zoneqr').hidden=true;
 </script></body></html>
