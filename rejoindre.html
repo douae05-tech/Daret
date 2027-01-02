@@ -77,11 +77,11 @@ function dessiner(){
  if(tourne)return;
  const s=slots(),e=etat(),servis=e.servis||[],pay=d.paiements||{},moi=s.find(([,x])=>x.uid===uid);
  if(!hote){if(moi&&!ouvert)voir(0);if(!moi&&ouvert&&d.slots===null){ouvert=false;$('app').hidden=true;$('accueil').hidden=false}}
- if('etat' in d){if(vu!==undefined&&servis.length>vu)fete(e.gagnant,s.length*100,moi&&moi[1].nom===e.gagnant);vu=servis.length}
+ if('etat' in d){if(vu!==undefined&&servis.length>vu)fete(e.gagnant,s.length*(d.reglage||100),moi&&moi[1].nom===e.gagnant);vu=servis.length}
  msg(e.message||(moi?'Marhba '+moi[1].nom+' !':s.length+' participants sur '+lim()));
- $('pot').textContent=s.filter(([i])=>pay[i]).length*100+' DH';
+ $('pot').textContent=s.filter(([i])=>pay[i]).length*(d.reglage||100)+' DH';
  $('num').textContent=servis.length+' / '+s.length;$('gagnant').textContent=e.gagnant||'Personne';
- $('payer').hidden=!moi;if(moi){$('payer').disabled=!!pay[moi[0]];$('payer').onclick=()=>set(r('paiements/'+moi[0]),true)}
+ $('payer').hidden=!moi;$('payer').textContent='Cotiser '+(d.reglage||100)+' DH';if(moi){$('payer').disabled=!!pay[moi[0]];$('payer').onclick=()=>set(r('paiements/'+moi[0]),true)}
  const plein=s.length>=lim()||servis.length>0;
  $('qr').hidden=plein;$('qrtitre').textContent=plein?(servis.length?'La daret a commencé':'La daret est complète'):'Scannez pour rejoindre';
  $('compte').textContent=$('compte2').textContent=s.length+' / '+lim()+' places';
@@ -123,9 +123,9 @@ $('test').onclick=async()=>{for(const n of ['Yassine','Salma','Simo','Khadija','
 $('tous').onclick=()=>slots().forEach(([i])=>set(r('paiements/'+i),true));
 $('tirer').onclick=()=>{
  const noms=slots().map(([,x])=>x.nom),servis=etat().servis||[],libres=noms.filter(x=>!servis.includes(x));
- const g=libres[Math.floor(Math.random()*libres.length)],cible=360-(noms.indexOf(g)+.5)*360/noms.length;
+ const g=(d.ordre||[]).find(x=>libres.includes(x))||libres[Math.floor(Math.random()*libres.length)],cible=360-(noms.indexOf(g)+.5)*360/noms.length;
  angle+=1800+(cible-angle%360+360)%360;tourne=true;$('tirer').disabled=true;msg('Chkoun li ghadi ychedd ?');$('roue').style.transform=`rotate(${angle}deg)`;
- setTimeout(()=>{tourne=false;remove(r('paiements'));set(r('etat'),{servis:[...servis,g],gagnant:g,message:'Mabrouk '+g+' ! '+noms.length*100+' DH pour toi 🎉'})},4200);
+ setTimeout(()=>{tourne=false;remove(r('paiements'));set(r('etat'),{servis:[...servis,g],gagnant:g,message:'Mabrouk '+g+' ! '+noms.length*(d.reglage||100)+' DH pour toi 🎉'})},4200);
 };
 document.querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{await remove(r('votes'));set(r('etat'),{...etat(),imprevu:+b.dataset.i})});
 $('reset').onclick=()=>['slots','etat','votes','paiements'].forEach(p=>remove(r(p)));
@@ -134,9 +134,9 @@ onAuthStateChanged(auth,async u=>{
  if(!u||(hote&&u.isAnonymous))return;
  uid=u.uid;
  if(hote){await set(r('hote'),uid).catch(()=>{});if((await get(r('hote'))).val()!==uid)return msg('Un autre compte est déjà le présentateur.');$('ouvrir').hidden=false;$('form').hidden=true}
- if(!suivi){suivi=true;for(const k of ['slots','etat','votes','paiements','limite'])onValue(r(k),s=>{d[k]=s.val();dessiner()})}
+ if(!suivi){suivi=true;for(const k of ['slots','etat','votes','paiements','limite','reglage','ordre'])onValue(r(k),s=>{d[k]=s.val();dessiner()})}
 });
 document.querySelectorAll('.h').forEach(e=>e.hidden=!hote);
 if(!hote){$('nom').placeholder='Votre pseudo';$('rapide').textContent='Rejoindre la daret'}else $('rapide').hidden=true;
 if(hote){new QRCode($('qr'),{text:new URL('rejoindre.html',location.href).href,width:240,height:240})}else $('zoneqr').hidden=true;
-</script><script src="darija.js"></script></body></html>
+</script><script type="module" src="plus.js"></script><script src="darija.js"></script></body></html>
