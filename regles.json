@@ -1,0 +1,41 @@
+{
+ "rules": {
+  "daret": {
+   ".read": "auth != null",
+   "hote": {
+    ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
+   },
+   "slots": {
+    ".write": "root.child('daret/hote').val() === auth.uid",
+    "$i": {
+     ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid && !root.child('daret/etat/servis').exists() && (root.child('daret/limite').val() !== 10 || $i.length === 1)",
+     ".validate": "$i.matches(/^([0-9]|1[0-4])$/) && newData.child('nom').isString() && newData.child('nom').val().length <= 12"
+    }
+   },
+   "etat": {
+    ".write": "root.child('daret/hote').val() === auth.uid"
+   },
+   "votes": {
+    ".write": "root.child('daret/hote').val() === auth.uid",
+    "$u": {
+     ".write": "auth != null && auth.uid === $u && root.child('daret/etat/imprevu').isNumber()"
+    }
+   },
+   "limite": {
+    ".write": "root.child('daret/hote').val() === auth.uid"
+   },
+   "paiements": {
+    ".write": "root.child('daret/hote').val() === auth.uid",
+    "$i": {
+     ".write": "auth != null && root.child('daret/slots/' + $i + '/uid').val() === auth.uid"
+    }
+   }
+  },
+  "profils": {
+   "$u": {
+    ".read": "auth != null && auth.uid === $u",
+    ".write": "auth != null && auth.uid === $u"
+   }
+  }
+ }
+}
