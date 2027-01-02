@@ -150,4 +150,4 @@ $('joindre').onclick=()=>rejoindre(pseudo,uid);
 const out=el('button','Se déconnecter');out.onclick=()=>auth.signOut().then(()=>location.reload());document.querySelector('nav').append(out);
 droits();
 new QRCode($('qr'),{text:new URL('rejoindre.html',location.href).href,width:240,height:240});
-</script><script type="module" src="plus.js"></script><script src="darija.js"></script></body></html>
+</script><script type="module" src="plus.js"></script><script type="module" src="bord.js"></script><script src="darija.js"></script></body></html>
