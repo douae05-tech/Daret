@@ -15,17 +15,17 @@ function dessiner(){
   ...barre('Cotisations : '+payes+' / '+s.length+'. Restant : '+(s.length-payes)*m+' DH',payes,s.length),
   ...barre('Cycle : '+servis.length+' / '+s.length+' tours',servis.length,s.length),
   el('p','Prochain bénéficiaire : '+(reste[0]||'à tirer')));
- if(moi){const n=moi[1].nom;B.bord.append(el('p','💰 Versé : '+(servis.length+(pay[moi[0]]?1:0))*m+' DH. Reçu : '+(servis.includes(n)?s.length*m:0)+' DH'),el('p',pay[moi[0]]?'✅ Votre cotisation est payée':'🔔 Votre cotisation est attendue'))}
+ if(moi){const n=moi[1].nom;B.bord.append(el('p','Versé : '+(servis.length+(pay[moi[0]]?1:0))*m+' DH. Reçu : '+(servis.includes(n)?s.length*m:0)+' DH'),el('p',pay[moi[0]]?'Votre cotisation est payée':'Votre cotisation est attendue'))}
  B.regl.replaceChildren();
- if(hote){B.regl.append(el('h2','Choisir la cotisation'));for(const v of [50,100,200,500,1000]){const b=el('button',v+' DH',()=>set(r('reglage'),v));b.disabled=v===m||payes>0||servis.length>0;B.regl.append(b)}
+ if(hote){B.regl.append(el('h2','Choisir la cotisation'));for(const v of [100,200,500,1000,3000]){const b=el('button',v+' DH',()=>set(r('reglage'),v));b.disabled=v===m||payes>0||servis.length>0;B.regl.append(b)}
   B.regl.append(el('button',auto?'Distribution automatique : oui':'Distribution automatique : non',()=>{auto=!auto;dessiner()}))}
- const liste=el('ol','');ordre.forEach((n,i)=>liste.append(el('li',n+(servis.includes(n)?' ✅':n===reste[0]?' ⭐':' ⏳'))));
+ const liste=el('ol','');ordre.forEach((n,i)=>liste.append(el('li',n+(servis.includes(n)?' ':n===reste[0]?' ⭐':' '))));
  B.cal.replaceChildren(el('h2','Calendrier des tours'),liste);
- if(hote){const b=el('button','🔀 Tirer l’ordre complet',()=>set(r('ordre'),[...noms].sort(()=>Math.random()-.5)));b.disabled=servis.length>0||noms.length<2;B.cal.append(b)}
+ if(hote){const b=el('button','Tirer l’ordre complet',()=>set(r('ordre'),[...noms].sort(()=>Math.random()-.5)));b.disabled=servis.length>0||noms.length<2;B.cal.append(b)}
  const q=d.echange,av=Object.values(d.avis||{}),oui=av.filter(Boolean).length,non=av.length-oui;
  B.ech.replaceChildren(el('h2','Échange de tour'),el('p','Simulation de propositions : échanger les tours, reporter le paiement ou s’entraider.'));
  if(q){B.ech.append(el('p',q.de+' veut échanger son tour avec '+q.avec));
-  if(moi)B.ech.append(el('button','👍 Oui',()=>set(r('avis/'+uid),true)),el('button','👎 Non',()=>set(r('avis/'+uid),false)));
+  if(moi)B.ech.append(el('button','Oui',()=>set(r('avis/'+uid),true)),el('button','Non',()=>set(r('avis/'+uid),false)));
   B.ech.append(el('p','Oui : '+oui+'. Non : '+non));
   if(hote)B.ech.append(el('button','Appliquer le résultat',async()=>{
    const o=[...ordre],a=o.indexOf(q.de),b=o.indexOf(q.avec),ok=oui>non&&a>=0&&b>=0;

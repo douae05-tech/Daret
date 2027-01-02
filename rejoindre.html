@@ -68,7 +68,7 @@ let vu;
 function fete(g,total,moi){
  $('fete')?.remove();
  const f=el('div',''),boite=el('div',''),ok=el('button','Yallah, on continue');f.id='fete';
- boite.append(el('h1','Mabrouk '+g+' !'),el('p',moi?'C’est ton tour : '+total+' DH pour toi ! 💰':total+' DH pour toi ! Tes amis te surveillent 👀'),ok);
+ boite.append(el('h1','Mabrouk '+g+' !'),el('p',moi?'C’est ton tour : '+total+' DH pour toi ! ':total+' DH pour toi ! Tes amis te surveillent '),ok);
  ok.onclick=()=>f.remove();f.append(boite);
  for(let i=0;i<60;i++){const c=el('i','');c.style.cssText=`left:${Math.random()*100}%;background:${['#e8b84b','#b5522f','#2a9d8f','#fff'][i%4]};animation-delay:${Math.random()*3}s`;f.append(c)}
  document.body.append(f);
@@ -90,7 +90,7 @@ function dessiner(){
  $('histo').replaceChildren(...servis.map(n=>el('li',n+' a reçu la cagnotte')));
  const noms=s.map(([,x])=>x.nom),n=noms.length||1;
  $('roue').style.background='conic-gradient('+Array.from({length:n},(_,i)=>`${['#083d34','#b5522f','#1d6b8f'][i%3]} ${i*360/n}deg ${(i+1)*360/n}deg`)+')';
- $('roue').replaceChildren(...noms.map((x,i)=>{const t=el('span',(servis.includes(x)?'✓ ':'')+x);t.style.transform=`rotate(${(i+.5)*360/n-90}deg) translateY(-50%)`;return t}));
+ $('roue').replaceChildren(...noms.map((x,i)=>{const t=el('span',(servis.includes(x)?'✓':'')+x);t.style.transform=`rotate(${(i+.5)*360/n-90}deg) translateY(-50%)`;return t}));
  $('tirer').disabled=s.length<2||noms.every(x=>servis.includes(x))||!s.every(([i])=>pay[i]);
  const q=Q[e.imprevu],v=Object.values(d.votes||{});
  $('question').textContent=q?q[0]:'En attente d’un imprévu.';
@@ -125,7 +125,7 @@ $('tirer').onclick=()=>{
  const noms=slots().map(([,x])=>x.nom),servis=etat().servis||[],libres=noms.filter(x=>!servis.includes(x));
  const g=(d.ordre||[]).find(x=>libres.includes(x))||libres[Math.floor(Math.random()*libres.length)],cible=360-(noms.indexOf(g)+.5)*360/noms.length;
  angle+=1800+(cible-angle%360+360)%360;tourne=true;$('tirer').disabled=true;msg('Chkoun li ghadi ychedd ?');$('roue').style.transform=`rotate(${angle}deg)`;
- setTimeout(()=>{tourne=false;remove(r('paiements'));set(r('etat'),{servis:[...servis,g],gagnant:g,message:'Mabrouk '+g+' ! '+noms.length*(d.reglage||100)+' DH pour toi 🎉'})},4200);
+ setTimeout(()=>{tourne=false;remove(r('paiements'));set(r('etat'),{servis:[...servis,g],gagnant:g,message:'Mabrouk '+g+' ! '+noms.length*(d.reglage||100)+' DH pour toi '})},4200);
 };
 document.querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{await remove(r('votes'));set(r('etat'),{...etat(),imprevu:+b.dataset.i})});
 $('reset').onclick=()=>['slots','etat','votes','paiements'].forEach(p=>remove(r(p)));

@@ -24,9 +24,9 @@ function dessiner(){
  const benef=(cl,ic,t,nom,tour,t2,v2)=>h('div','c row '+cl,h('div','',h('span','',ic+' '),h('span','',t),h('span','g',nom),h('span','',tour)),h('div','',h('span','',t2),h('span','g',v2)));
  const ligne=(t,v)=>h('div','row',h('span','',t),h('b','',v));
  const alerte=moi&&!pay[moi[0]]&&!fini;
- const tete=h('div','row',h('div','',h('h1','','Tableau de bord'),h('span','','Vue globale de votre Daret')),h('b','',(alerte?'🔔🔴 ':'🔔 ')+(moi?moi[1].nom:'Gestion')));
+ const tete=h('div','row',h('div','',h('h1','','Tableau de bord'),h('span','','Vue globale de votre Daret')),h('b','',(alerte?'À payer · ':'')+(moi?moi[1].nom:'Gestion')));
  const pct=n?Math.round(payes/n*100):0;
- const perso=h('div','c',h('h2','','👤 Ma situation personnelle'));
+ const perso=h('div','c',h('h2','','Ma situation personnelle'));
  if(moi){const i=ordre.indexOf(moi[1].nom);
   perso.append(ligne('Total de mes cotisations',(fait+(pay[moi[0]]&&!fini?1:0))*m+' DH'),
    ligne('Ma prochaine cotisation',(fini||(pay[moi[0]]&&fait+1>=n)?0:m)+' DH'),
@@ -35,11 +35,11 @@ function dessiner(){
  }else perso.append(h('p','','Rejoignez la daret pour voir votre situation.'));
  const barre=h('progress','');barre.max=100;barre.value=pct;
  boite.replaceChildren(tete,
-  h('div','l',carte('👥','Participants',n+' / '+(d.limite||15)),carte('🪙','Cotisation individuelle',m+' DH'),carte('💰','Cagnotte totale',n*m+' DH'),carte('📊','Tour actuel',(fini?n:n?fait+1:0)+' / '+n)),
-  h('div','d',benef('or','👑','Bénéficiaire actuel',fini?'Cycle terminé':ordre[fait]||'à tirer','Tour n°'+(fini?n:fait+1),'Montant à recevoir',(fini?0:n*m)+' DH'),
-   benef('vr','📅','Prochain bénéficiaire',ordre[fait+1]||'—','Tour n°'+(fait+2),'Dans',ordre[fait+1]?'1 tour':'—')),
-  h('div','d',h('div','c',h('h2','','🪙 Progression des cotisations'),h('div','row',barre,h('b','',pct+' %')),h('span','',payes+' / '+n+' participants ont cotisé'),
-   h('div','l',h('div','c vr',h('span','','✅ Montant collecté'),h('span','g',payes*m+' DH')),h('div','c or',h('span','','🕒 Montant restant'),h('span','g',(n-payes)*m+' DH')))),perso));
+  h('div','l',carte('','Participants',n+' / '+(d.limite||15)),carte('','Cotisation individuelle',m+' DH'),carte('','Cagnotte totale',n*m+' DH'),carte('','Tour actuel',(fini?n:n?fait+1:0)+' / '+n)),
+  h('div','d',benef('or','','Bénéficiaire actuel',fini?'Cycle terminé':ordre[fait]||'à tirer','Tour n°'+(fini?n:fait+1),'Montant à recevoir',(fini?0:n*m)+' DH'),
+   benef('vr','','Prochain bénéficiaire',ordre[fait+1]||'—','Tour n°'+(fait+2),'Dans',ordre[fait+1]?'1 tour':'—')),
+  h('div','d',h('div','c',h('h2','','Progression des cotisations'),h('div','row',barre,h('b','',pct+' %')),h('span','',payes+' / '+n+' participants ont cotisé'),
+   h('div','l',h('div','c vr',h('span','','Montant collecté'),h('span','g',payes*m+' DH')),h('div','c or',h('span','','Montant restant'),h('span','g',(n-payes)*m+' DH')))),perso));
 }
 let suivi=false;
 onAuthStateChanged(getAuth(getApp()),u=>{
