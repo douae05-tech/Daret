@@ -17,7 +17,7 @@ function dessiner(){
   el('p','Prochain bénéficiaire : '+(reste[0]||'à tirer')));
  if(moi){const n=moi[1].nom;B.bord.append(el('p','💰 Versé : '+(servis.length+(pay[moi[0]]?1:0))*m+' DH. Reçu : '+(servis.includes(n)?s.length*m:0)+' DH'),el('p',pay[moi[0]]?'✅ Votre cotisation est payée':'🔔 Votre cotisation est attendue'))}
  B.regl.replaceChildren();
- if(hote){B.regl.append(el('h2','Paramètres'));for(const v of [100,200,500]){const b=el('button',v+' DH',()=>set(r('reglage'),v));b.disabled=v===m||payes>0||servis.length>0;B.regl.append(b)}
+ if(hote){B.regl.append(el('h2','Choisir la cotisation'));for(const v of [50,100,200,500,1000]){const b=el('button',v+' DH',()=>set(r('reglage'),v));b.disabled=v===m||payes>0||servis.length>0;B.regl.append(b)}
   B.regl.append(el('button',auto?'Distribution automatique : oui':'Distribution automatique : non',()=>{auto=!auto;dessiner()}))}
  const liste=el('ol','');ordre.forEach((n,i)=>liste.append(el('li',n+(servis.includes(n)?' ✅':n===reste[0]?' ⭐':' ⏳'))));
  B.cal.replaceChildren(el('h2','Calendrier des tours'),liste);

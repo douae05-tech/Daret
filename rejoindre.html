@@ -139,4 +139,4 @@ onAuthStateChanged(auth,async u=>{
 document.querySelectorAll('.h').forEach(e=>e.hidden=!hote);
 if(!hote){$('nom').placeholder='Votre pseudo';$('rapide').textContent='Rejoindre la daret'}else $('rapide').hidden=true;
 if(hote){new QRCode($('qr'),{text:new URL('rejoindre.html',location.href).href,width:240,height:240})}else $('zoneqr').hidden=true;
-</script><script type="module" src="plus.js"></script><script type="module" src="bord.js"></script><script src="darija.js"></script></body></html>
+</script><script type="module" src="plus.js"></script><script type="module" src="bord.js"></script><script type="module" src="ui.js"></script><script src="darija.js"></script></body></html>
